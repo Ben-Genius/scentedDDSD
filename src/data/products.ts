@@ -1283,29 +1283,10 @@ export const products: Product[] = [
             colorVariants: []
         },
         variants: [{ id: "v-shea-1-std", label: "Standard Jar", sizeLabel: "Standard", multiplier: 1, priceGHS: 70 }],
-        scents: ["Bergamot", "Warm Vanilla", "Tropical Coconut Blend"],
+        scents: ["Bergamot", "Warm Vanilla", "Tropical Coconut Blend", "Fragrance-Free"],
         fragranceChoice: true
     },
-    {
-        // Its own product, separate from Shea Butter Cream.
-        // TODO: price, photo and description are placeholders copied from Shea Butter Cream; replace with the real ones.
-        id: "p-shea-butter-fragrance-free",
-        title: "Shea Butter (Fragrance-Free)",
-        slug: "shea-butter-fragrance-free",
-        category: "Bath & Body",
-        shortDescription: "Pure shea butter with no added fragrance.",
-        longDescription: "Pure African shea butter with no added fragrance. Deeply moisturizes and nourishes, and is gentle on sensitive skin.",
-        basePrice: 70,
-        stock: 50,
-        featured: false,
-        images: {
-            default: IMAGES.sheaButter,
-            gallery: [],
-            colorVariants: []
-        },
-        variants: [{ id: "v-shea-ff-std", label: "Standard Jar", sizeLabel: "Standard", multiplier: 1, priceGHS: 70 }],
-        scents: []
-    },
+
     {
         id: "p-shea-butter-2",
         title: "Shea Body Lotion",
@@ -1322,9 +1303,10 @@ export const products: Product[] = [
             colorVariants: []
         },
         variants: [{ id: "v-shea-2-std", label: "Standard Jar", sizeLabel: "Standard", multiplier: 1, priceGHS: 55 }],
-        scents: ["Bergamot", "Warm Vanilla", "Tropical Coconut Blend"],
+        scents: ["Bergamot", "Warm Vanilla", "Tropical Coconut Blend", "Fragrance-Free"],
         fragranceChoice: true
     },
+
     washGel("body", "oud-patchouli", "Oud & Patchouli", ["Oud", "Patchouli"],
         "A rich, warm body wash gel with deep oud and earthy patchouli.",
         '/images/ingredients/diffusers/black-oud.webp'),

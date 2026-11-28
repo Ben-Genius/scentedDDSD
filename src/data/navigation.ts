@@ -598,7 +598,7 @@ export const navigationData: NavItem[] = [
                 image: IMAGES.sheaButter,
                 path: '/collections/shea-butter-fragrances',
                 links: [
-                    { name: 'Shea Butter (Fragrance-Free)', path: '/product/shea-butter-fragrance-free' },
+                    { name: 'Fragrance-Free', path: '/product/shea-butter-fragrance-free' },
                     { name: 'Bergamot', path: '/product/shea-butter-cream?scent=Bergamot', cardTitle: 'Bergamot' },
                     { name: 'Warm Vanilla', path: '/product/shea-butter-cream?scent=Warm%20Vanilla', cardTitle: 'Warm Vanilla' },
                     { name: 'Tropical Coconut Blend', path: '/product/shea-butter-cream?scent=Tropical%20Coconut%20Blend', cardTitle: 'Tropical Coconut Blend' },
@@ -609,6 +609,8 @@ export const navigationData: NavItem[] = [
                 image: IMAGES.sheaButterr,
                 path: '/collections/shea-body-lotion',
                 links: [
+                    { name: 'Fragrance-Free', path: '/product/shea-body-lotion-fragrance-free' },
+
                     { name: 'Bergamot', path: '/product/shea-body-lotion?scent=Bergamot', cardTitle: 'Bergamot' },
                     { name: 'Warm Vanilla', path: '/product/shea-body-lotion?scent=Warm%20Vanilla', cardTitle: 'Warm Vanilla' },
                     { name: 'Tropical Coconut Blend', path: '/product/shea-body-lotion?scent=Tropical%20Coconut%20Blend', cardTitle: 'Tropical Coconut Blend' },
