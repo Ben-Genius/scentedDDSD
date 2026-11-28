@@ -576,9 +576,9 @@ export const navigationData: NavItem[] = [
                 path: '/collections/hand-wash-gels',
                 links: [
                     { name: 'Hand Wash Gel (Fragrance-Free)', path: '/product/artisan-scented-soap-2', image: IMAGES.soap2 },
-                    { name: 'Oud & Patchouli', path: '/product/oud-patchouli-hand-wash-gel', image: '/images/products/bath-body/oud-patchouli-hand-wash-bg.webp' },
-                    { name: 'Tonka Bean and Amber', path: '/product/tonka-bean-amber-hand-wash-gel', image: '/images/products/bath-body/tonka-bean-amber-hand-wash-bg.webp' },
-                    { name: 'Lime and Mint', path: '/product/lime-mint-hand-wash-gel', image: '/images/products/bath-body/lime-mint-hand-wash-bg.webp' },
+                    { name: 'Oud & Patchouli', path: '/product/oud-patchouli-hand-wash-gel', image: '/images/products/bath-body/oud-patchouli-small.webp' },
+                    { name: 'Tonka Bean and Amber', path: '/product/tonka-bean-amber-hand-wash-gel', image: '/images/products/bath-body/tonka-bean-amber-small.webp' },
+                    { name: 'Lime and Mint', path: '/product/lime-mint-hand-wash-gel', image: '/images/products/bath-body/lime-mint-small.webp' },
                 ]
             },
             {
