@@ -39,6 +39,8 @@ export interface SubLink {
     path: string;
     image?: string;
     hoverImage?: string;
+    /** Optional title override when the link is shown as a product card in a collection. */
+    cardTitle?: string;
 }
 
 export interface NavSection {
@@ -591,15 +593,23 @@ export const navigationData: NavItem[] = [
                 ]
             },
             {
-                // Fragrance-Free is its own product; the fragrance links open Shea Butter Cream with that fragrance picked
+                // Fragrance-free is its own product; the scent links preselect it on Shea Butter Cream.
                 title: 'Shea Butter Fragrances',
                 image: IMAGES.sheaButter,
-                path: '/product/shea-butter-cream',
+                path: '/collections/shea-butter-fragrances',
                 links: [
                     { name: 'Shea Butter (Fragrance-Free)', path: '/product/shea-butter-fragrance-free' },
-                    { name: 'Bergamot', path: '/product/shea-butter-cream?scent=Bergamot' },
-                    { name: 'Warm Vanilla', path: '/product/shea-butter-cream?scent=Warm%20Vanilla' },
-                    { name: 'Tropical Coconut Blend', path: '/product/shea-butter-cream?scent=Tropical%20Coconut%20Blend' },
+                    { name: 'Bergamot', path: '/product/shea-butter-cream?scent=Bergamot', cardTitle: 'Bergamot' },
+                    { name: 'Warm Vanilla', path: '/product/shea-butter-cream?scent=Warm%20Vanilla', cardTitle: 'Warm Vanilla' },
+                    { name: 'Tropical Coconut Blend', path: '/product/shea-butter-cream?scent=Tropical%20Coconut%20Blend', cardTitle: 'Tropical Coconut Blend' },
+                ]
+            },
+            {
+                title: 'Shea Body Lotion',
+                image: IMAGES.sheaButterr,
+                path: '/collections/shea-body-lotion',
+                links: [
+                    { name: 'Shea Body Lotion', path: '/product/shea-body-lotion', image: IMAGES.sheaButterr },
                 ]
             }
         ]

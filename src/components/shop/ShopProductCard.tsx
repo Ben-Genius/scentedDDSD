@@ -13,6 +13,8 @@ interface ShopProductCardProps {
     className?: string;
     /** Turn off the image swap/zoom and title fade on hover. */
     disableHover?: boolean;
+    /** Override the destination, e.g. a product link with a preselected scent. */
+    to?: string;
 }
 
 export const ShopProductCard = ({
@@ -20,8 +22,11 @@ export const ShopProductCard = ({
     viewMode = 'grid',
     onQuickAdd,
     className,
-    disableHover = false
+    disableHover = false,
+    to
 }: ShopProductCardProps) => {
+    const productPath = to ?? `/product/${product.slug}`;
+
     // Determine display price
     const lowestPrice = product.variants.length > 0
         ? Math.min(...product.variants.map(v => v.priceGHS))
@@ -39,7 +44,7 @@ export const ShopProductCard = ({
                 )}
             >
                 <Link
-                    to={`/product/${product.slug}`}
+                    to={productPath}
                     state={{ passedImages: product.images }}
                     className="w-32 h-40 flex-shrink-0 relative overflow-hidden rounded-sm bg-[#f5f5f5] block"
                 >
@@ -54,7 +59,7 @@ export const ShopProductCard = ({
                     <div className="flex justify-between items-start">
                         <div>
                             <Link
-                                to={`/product/${product.slug}`}
+                                to={productPath}
                                 state={{ passedImages: product.images }}
                                 className="block"
                             >
@@ -94,7 +99,7 @@ export const ShopProductCard = ({
             )}
         >
             <Link
-                to={`/product/${product.slug}`}
+                to={productPath}
                 state={{ passedImages: product.images }}
                 aria-label={product.title}
                 className="block relative"

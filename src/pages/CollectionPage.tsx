@@ -49,22 +49,26 @@ export const CollectionPage: React.FC = () => {
         if (!originalProduct) return null;
 
         // If navigation link has specific images, override the product images
-        if (link.image || link.hoverImage) {
-          return {
-            ...originalProduct,
-            images: {
-              ...originalProduct.images,
-              default: link.image || originalProduct.images.default,
-              gallery: link.hoverImage
-                ? [link.hoverImage, ...originalProduct.images.gallery.filter(img => img !== link.hoverImage)]
-                : originalProduct.images.gallery
+        const product = (link.image || link.hoverImage)
+          ? {
+              ...originalProduct,
+              images: {
+                ...originalProduct.images,
+                default: link.image || originalProduct.images.default,
+                gallery: link.hoverImage
+                  ? [link.hoverImage, ...originalProduct.images.gallery.filter(img => img !== link.hoverImage)]
+                  : originalProduct.images.gallery
+              }
             }
-          };
-        }
+          : originalProduct;
 
-        return originalProduct;
+        return {
+          // A scent link can point at the same product as other links, so give it its own label
+          product: link.cardTitle ? { ...product, title: link.cardTitle } : product,
+          path: link.path
+        };
       })
-      .filter((p): p is (typeof products)[0] => p !== null);
+      .filter((entry): entry is { product: (typeof products)[0]; path: string } => entry !== null);
   }, [collectionData]);
 
   if (!collectionData) {
@@ -113,10 +117,11 @@ export const CollectionPage: React.FC = () => {
         {/* Product Grid */}
         {collectionProducts.length > 0 ? (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-8 gap-y-16">
-            {collectionProducts.map((product) => (
+            {collectionProducts.map(({ product, path }) => (
               <ShopProductCard
-                key={product.id}
+                key={`${path}-${product.id}`}
                 product={product}
+                to={path}
                 onQuickAdd={() => {
                   if (product.variants.length > 0) {
                     addItem(product, product.variants[0]);

@@ -58,6 +58,8 @@ export const Diffusers = () => {
             if (product) {
                 return {
                     ...product,
+                    // This grid is already the diffuser collection, so drop the redundant suffix.
+                    title: product.title.replace(/\s+Diffuser\b/i, '').trim(),
                     // Use Nav Data images if available, otherwise product defaults
                     images: {
                         ...product.images,
