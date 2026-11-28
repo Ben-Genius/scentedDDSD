@@ -1322,7 +1322,8 @@ export const products: Product[] = [
             colorVariants: []
         },
         variants: [{ id: "v-shea-2-std", label: "Standard Jar", sizeLabel: "Standard", multiplier: 1, priceGHS: 55 }],
-        scents: ["Amber & Honey", "Sweet Citrus", "Rose Oud"]
+        scents: ["Bergamot", "Warm Vanilla", "Tropical Coconut Blend"],
+        fragranceChoice: true
     },
     washGel("body", "oud-patchouli", "Oud & Patchouli", ["Oud", "Patchouli"],
         "A rich, warm body wash gel with deep oud and earthy patchouli.",

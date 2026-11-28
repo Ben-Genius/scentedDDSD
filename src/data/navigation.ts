@@ -594,7 +594,7 @@ export const navigationData: NavItem[] = [
             },
             {
                 // Fragrance-free is its own product; the scent links preselect it on Shea Butter Cream.
-                title: 'Shea Butter Fragrances',
+                title: 'Shea Butter Cream',
                 image: IMAGES.sheaButter,
                 path: '/collections/shea-butter-fragrances',
                 links: [
@@ -609,7 +609,9 @@ export const navigationData: NavItem[] = [
                 image: IMAGES.sheaButterr,
                 path: '/collections/shea-body-lotion',
                 links: [
-                    { name: 'Shea Body Lotion', path: '/product/shea-body-lotion', image: IMAGES.sheaButterr },
+                    { name: 'Bergamot', path: '/product/shea-body-lotion?scent=Bergamot', cardTitle: 'Bergamot' },
+                    { name: 'Warm Vanilla', path: '/product/shea-body-lotion?scent=Warm%20Vanilla', cardTitle: 'Warm Vanilla' },
+                    { name: 'Tropical Coconut Blend', path: '/product/shea-body-lotion?scent=Tropical%20Coconut%20Blend', cardTitle: 'Tropical Coconut Blend' },
                 ]
             }
         ]
