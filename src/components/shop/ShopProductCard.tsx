@@ -11,13 +11,16 @@ interface ShopProductCardProps {
     viewMode?: 'grid' | 'list';
     onQuickAdd?: () => void;
     className?: string;
+    /** Turn off the image swap/zoom and title fade on hover. */
+    disableHover?: boolean;
 }
 
 export const ShopProductCard = ({
     product,
     viewMode = 'grid',
     onQuickAdd,
-    className
+    className,
+    disableHover = false
 }: ShopProductCardProps) => {
     // Determine display price
     const lowestPrice = product.variants.length > 0
@@ -105,13 +108,13 @@ export const ShopProductCard = ({
                         className={cn(
                             "absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-out",
                             // If gallery has image, fade out default on hover. Else zoom.
-                            product.images.gallery[0] ? "group-hover:opacity-0" : "group-hover:scale-105"
+                            !disableHover && (product.images.gallery[0] ? "group-hover:opacity-0" : "group-hover:scale-105")
                         )}
                         loading="lazy"
                     />
 
                     {/* Secondary Image (Hover) - Only if available */}
-                    {product.images.gallery[0] && (
+                    {!disableHover && product.images.gallery[0] && (
                         <img
                             src={product.images.gallery[0]}
                             alt={`${product.title} view`}
@@ -140,7 +143,7 @@ export const ShopProductCard = ({
                 {/* Card content */}
                 <div className="space-y-1">
                     <div className="flex justify-between items-start">
-                        <h3 className="font-playfair text-md text-black leading-snug group-hover:text-black/70 transition-colors">
+                        <h3 className={cn("font-playfair text-md text-black leading-snug", !disableHover && "group-hover:text-black/70 transition-colors")}>
                             {product.title}
                         </h3>
                         <span className="text-sm font-medium text-black ml-4">

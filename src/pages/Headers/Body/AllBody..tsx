@@ -74,7 +74,7 @@ export const AllBody = () => {
                         transition={{ duration: 0.8 }}
                         className="flex items-center text-sm md:text-base opacity-90 mb-4 space-x-2"
                     >
-                        <Link to="/" className="hover:text-[#d4af37] transition-colors">
+                        <Link to="/">
                             Home
                         </Link>
                         <ChevronRight className="w-4 h-4" />
@@ -117,6 +117,7 @@ export const AllBody = () => {
                             <ShopProductCard
                                 key={product.id}
                                 product={product}
+                                disableHover
                                 onQuickAdd={() => {
                                     if (product.variants.length > 0) {
                                         addItem(product, product.variants[0]);

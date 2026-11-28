@@ -72,7 +72,7 @@ const washGel = (kind: 'body' | 'hand', slug: string, scent: string, notes: stri
     const type = isBody ? 'Body Wash Gel' : 'Hand Wash Gel';
     const image = isBody
         ? `/images/products/bath-body/${slug}-large.webp`
-        : `/images/products/bath-body/${slug}-studio.webp`;
+        : `/images/products/bath-body/${slug}-hand-wash-bg.webp`;
     const price = isBody ? BODY_WASH_GEL_PRICE : HAND_WASH_GEL_PRICE;
     return {
         id: `p-${kind}-wash-gel-${slug}`,
